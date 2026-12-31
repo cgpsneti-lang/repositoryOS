@@ -7,7 +7,7 @@
  updateClock();setInterval(updateClock,30000);
  startBtn.addEventListener('click',()=>start.classList.toggle('hidden'));
  document.addEventListener('click',e=>{if(!start.contains(e.target)&&!startBtn.contains(e.target))start.classList.add('hidden')});
- function showExplorer(){start.classList.add('hidden');$('desktop').classList.remove('hidden');$('explorer').classList.add('hidden');$('repo-search').focus();$('repo-search').scrollIntoView({behavior:'smooth',block:'center'});}
+ function showExplorer(){start.classList.add('hidden');$('desktop').classList.add('hidden');$('explorer').classList.remove('hidden');if(!$('explorer-repo').textContent){$('file-tree').innerHTML='<p class="muted">Open GitHub Browser and select a public repository to explore its files.</p>';$('file-view').innerHTML='<div class="empty-state"><div class="empty-icon">▤</div><strong>File Explorer</strong><p>Your selected repository files will appear here.</p></div>';}}
  $('task-explorer').addEventListener('click',()=>{if(!$('explorer').classList.contains('hidden')){$('explorer').classList.remove('hidden');$('desktop').classList.add('hidden')}else showExplorer()});
  document.querySelectorAll('[data-desktop-launch]').forEach(b=>b.addEventListener('click',()=>launchApp(b.dataset.desktopLaunch)));
  function launchApp(app){start.classList.add('hidden');if(app==='explorer'){showExplorer()}else if(app==='github'){$('desktop').classList.remove('hidden');$('repo-search').focus();$('repo-search').scrollIntoView({behavior:'smooth',block:'center'})}else if(app==='settings'){$('settings-window').classList.remove('hidden');$('settings-window').style.zIndex=20}}
