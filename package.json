@@ -1,0 +1,9 @@
+{
+  "name": "repositoryos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RepositoryOS browser desktop",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
