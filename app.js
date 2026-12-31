@@ -27,7 +27,7 @@ async function openRepo(full){
  desktop.classList.add('hidden');explorer.classList.remove('hidden');$('explorer-repo').textContent=full;
  const tree=$('file-tree'),view=$('file-view');tree.innerHTML='<p class="muted">Loading files…</p>';view.innerHTML='<div class="empty-state">Choose a file to inspect.</div>';
  try{
-  const res=await fetch('https://api.github.com/repos/'+full+'/contents');if(!res.ok)throw new Error('Could not load repository contents ('+res.status+')');
+  const res=await ghFetch('https://api.github.com/repos/'+full+'/contents');if(!res.ok)throw new Error('Could not load repository contents ('+res.status+')');
   const files=await res.json();tree.innerHTML='';
   files.forEach(f=>{const b=document.createElement('button');b.className='file-item';b.textContent=(f.type==='dir'?'▸ ':'▤ ')+f.name;b.addEventListener('click',()=>f.type==='dir'?loadFolder(full,f.path):loadFile(full,f.path));tree.appendChild(b)});
   if(!files.length)tree.innerHTML='<p class="muted">This repository is empty.</p>';
@@ -35,11 +35,11 @@ async function openRepo(full){
 }
 async function loadFolder(full,path){
  const tree=$('file-tree');tree.innerHTML='<p class="muted">Loading folder…</p>';
- try{const r=await fetch('https://api.github.com/repos/'+full+'/contents/'+path);if(!r.ok)throw new Error('Unable to load folder');const files=await r.json();tree.innerHTML='<button class="file-item" id="root-back">← Repository root</button>';files.forEach(f=>{const b=document.createElement('button');b.className='file-item';b.textContent=(f.type==='dir'?'▸ ':'▤ ')+f.name;b.addEventListener('click',()=>f.type==='dir'?loadFolder(full,f.path):loadFile(full,f.path));tree.appendChild(b)});$('root-back').addEventListener('click',()=>openRepo(full))}catch(e){tree.textContent=e.message}
+ try{const r=await ghFetch('https://api.github.com/repos/'+full+'/contents/'+path);if(!r.ok)throw new Error('Unable to load folder');const files=await r.json();tree.innerHTML='<button class="file-item" id="root-back">← Repository root</button>';files.forEach(f=>{const b=document.createElement('button');b.className='file-item';b.textContent=(f.type==='dir'?'▸ ':'▤ ')+f.name;b.addEventListener('click',()=>f.type==='dir'?loadFolder(full,f.path):loadFile(full,f.path));tree.appendChild(b)});$('root-back').addEventListener('click',()=>openRepo(full))}catch(e){tree.textContent=e.message}
 }
 async function loadFile(full,path){
  const view=$('file-view');view.innerHTML='<p class="muted">Loading '+escapeHTML(path)+'…</p>';
- try{const r=await fetch('https://api.github.com/repos/'+full+'/contents/'+path);if(!r.ok)throw new Error('Unable to fetch file');const f=await r.json();if(f.encoding!=='base64'||!f.content)throw new Error('This file cannot be previewed here.');const bytes=Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0));const content=new TextDecoder().decode(bytes);view.innerHTML='<h2>'+escapeHTML(path)+'</h2><pre></pre>';view.querySelector('pre').textContent=content}catch(e){view.textContent=e.message}
+ try{const r=await ghFetch('https://api.github.com/repos/'+full+'/contents/'+path);if(!r.ok)throw new Error('Unable to fetch file');const f=await r.json();if(f.encoding!=='base64'||!f.content)throw new Error('This file cannot be previewed here.');const bytes=Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0));const content=new TextDecoder().decode(bytes);view.innerHTML='<h2>'+escapeHTML(path)+'</h2><pre></pre>';view.querySelector('pre').textContent=content}catch(e){view.textContent=e.message}
 }
 
 
