@@ -1,22 +1,20 @@
 # RepositoryOS
 
-A public-repository-first desktop workspace for GitHub, built as a browser-based OS shell for phone and desktop.
+A GitHub-connected desktop workspace with a browser-based OS shell for phone and desktop.
 
-## Desktop features
+## Desktop
 
-- Animated startup screen and custom desktop.
-- Desktop shortcuts for File Explorer, GitHub Browser, and Settings.
-- Start menu and persistent taskbar with live clock.
+- Animated boot screen, desktop shortcuts, Start menu, taskbar and live clock.
 - Draggable File Explorer and Settings windows.
-- Midnight, Ocean, and Forest appearance themes, saved on the device.
-- Guest mode: search and browse public GitHub repositories without signing in.
-- Repository file/folder navigation and text-file preview.
-- Responsive layout for mobile and desktop.
+- Midnight, Ocean and Forest themes.
+- Public repository search and file/folder previews.
 
-## GitHub account access
+## GitHub connection
 
-The Connect account screen is still a placeholder. Private repository access and actions that modify GitHub data require an official GitHub OAuth App or GitHub App plus a secure authorization backend. Never put a client secret or personal access token in browser-side code.
+RepositoryOS supports GitHub OAuth App Device Flow. Create an OAuth App in GitHub Developer settings, enable **Device Flow**, and enter its Client ID in Connect GitHub. The app asks GitHub to authorize the account and then lists repositories the account can access. The client secret is not used. Access tokens are held in memory for the current page session and are not saved to local storage; refreshing the page returns to Guest mode.
 
-## Run locally
+The device flow is intended for constrained-device/headless experiences. Review the GitHub authorization screen and only enter the displayed code at `https://github.com/login/device`. RepositoryOS requests `read:user` and `repo` permissions so it can list private repositories and support future repository operations. Review the permissions GitHub displays before approving.
 
-Open `index.html` in a modern browser. Public repository search uses the GitHub API and may be subject to GitHub's unauthenticated rate limits.
+## Run
+
+Open `index.html` in a modern browser. GitHub API rate limits may apply to unauthenticated public searches.
