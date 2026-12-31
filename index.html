@@ -11,6 +11,11 @@
 <body>
   <div id="boot" class="boot-screen"><div class="boot-mark">R<span>OS</span></div><div class="boot-track"><i></i></div><p>Starting RepositoryOS…</p></div>
   <main id="desktop" class="desktop hidden">
+    <section class="desktop-shortcuts" aria-label="Desktop apps">
+      <button class="desktop-icon" data-desktop-launch="explorer"><span class="desktop-icon-art">▤</span><span>File Explorer</span></button>
+      <button class="desktop-icon" data-desktop-launch="github"><span class="desktop-icon-art">⌘</span><span>GitHub Browser</span></button>
+      <button class="desktop-icon" data-desktop-launch="settings"><span class="desktop-icon-art">⚙</span><span>Settings</span></button>
+    </section>
     <header class="topbar"><div class="brand"><span class="brand-mark">R</span><span>RepositoryOS</span></div><div class="top-status"><span class="status-dot"></span><span id="connection-label">Guest session</span><span id="clock"></span></div></header>
     <section class="welcome">
       <div class="eyebrow">YOUR CODE. YOUR WORKSPACE.</div>
@@ -36,7 +41,7 @@
     <div class="explorer-body"><aside id="file-tree" class="file-tree"><p class="muted">Select a repository to view its files.</p></aside><article id="file-view" class="file-view"><div class="empty-state"><div class="empty-icon">▤</div><strong>Choose a file</strong><p>Repository contents will appear here.</p></div></article></div>
   </section>
   <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p>Account authorization is being prepared. Guest mode can already browse public repositories. Signing in will require an official GitHub authorization setup.</p><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><a class="primary link-button" href="https://github.com/login" target="_blank" rel="noreferrer">Open GitHub ↗</a></div></dialog>
-  <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
+  <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><div class="setting-group"><b>Desktop appearance</b><div class="setting-buttons"><button data-theme="midnight">Midnight</button><button data-theme="ocean">Ocean</button><button data-theme="forest">Forest</button></div></div><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
   <script src="app.js"></script>
   <script src="os.js"></script>
 </body>
