@@ -8,5 +8,5 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "npm start"
+  "postStartCommand": "npm start > /tmp/repositoryos.log 2>&1 &"
 }
