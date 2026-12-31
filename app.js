@@ -4,8 +4,8 @@ async function ghFetch(url,options={}){const headers={Accept:'application/vnd.gi
 const boot=$('boot'),desktop=$('desktop'),explorer=$('explorer');
 setTimeout(()=>{boot.classList.add('hidden');desktop.classList.remove('hidden')},1350);
 function tick(){ $('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); } tick();setInterval(tick,30000);
-$('connect-btn').addEventListener('click',()=>$('connect-dialog').showModal());
-$('dialog-close').addEventListener('click',()=>$('connect-dialog').close());
+
+
 $('browse-btn').addEventListener('click',()=>{$('repo-search').focus();$('repo-search').scrollIntoView({behavior:'smooth',block:'center'})});
 $('search-btn').addEventListener('click',searchRepos);
 $('repo-search').addEventListener('keydown',e=>{if(e.key==='Enter')searchRepos()});
