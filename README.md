@@ -13,7 +13,7 @@ A GitHub-connected desktop workspace with a browser-based OS shell for phone and
 
 RepositoryOS supports GitHub OAuth App Device Flow. Create an OAuth App in GitHub Developer settings, enable **Device Flow**, and enter its Client ID in Connect GitHub. The app asks GitHub to authorize the account and then lists repositories the account can access. The client secret is not used. Access tokens are held in memory for the current page session and are not saved to local storage; refreshing the page returns to Guest mode.
 
-The device flow is intended for constrained-device/headless experiences. Review the GitHub authorization screen and only enter the displayed code at `https://github.com/login/device`. RepositoryOS requests `read:user` and `repo` permissions so it can list private repositories and support future repository operations. Review the permissions GitHub displays before approving.
+This no-deployment build uses GitHub's Device Flow. GitHub primarily recommends Device Flow for constrained/headless apps and recommends the web flow with PKCE for ordinary browser apps when practical. Only enter the displayed code at `https://github.com/login/device` after checking that the request is for RepositoryOS. RepositoryOS requests `read:user` and `repo`; the `repo` scope is broad and grants read/write access to private repositories. Review the permissions GitHub displays before approving.
 
 ## Run
 
