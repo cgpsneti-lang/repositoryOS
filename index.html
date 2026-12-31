@@ -27,7 +27,7 @@
     <footer><span>RepositoryOS <span class="muted">· Desktop session</span></span><span>Built for the open-source universe</span></footer>
 
 
-  <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
+
   </main>
   <nav id="taskbar" class="taskbar"><button id="start-button" class="start-button" aria-label="Open Start menu">R</button><span class="taskbar-label">RepositoryOS</span><div class="taskbar-spacer"></div><button id="task-explorer" class="task-app">▤ Explorer</button><span class="taskbar-clock" id="task-clock"></span></nav>
   <section id="start-menu" class="start-menu hidden"><div class="start-head"><span class="start-logo">R</span><div><strong>RepositoryOS</strong><small>Workspace</small></div></div><div class="start-search">Quick launch</div><button data-launch="explorer">▤ <span>File Explorer</span></button><button data-launch="github">⌘ <span>Browse GitHub</span></button><button data-launch="settings">⚙ <span>System settings</span></button><div class="start-foot">Guest session · Public access</div></section>
@@ -36,6 +36,7 @@
     <div class="explorer-body"><aside id="file-tree" class="file-tree"><p class="muted">Select a repository to view its files.</p></aside><article id="file-view" class="file-view"><div class="empty-state"><div class="empty-icon">▤</div><strong>Choose a file</strong><p>Repository contents will appear here.</p></div></article></div>
   </section>
   <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p>Account authorization is being prepared. Guest mode can already browse public repositories. Signing in will require an official GitHub authorization setup.</p><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><a class="primary link-button" href="https://github.com/login" target="_blank" rel="noreferrer">Open GitHub ↗</a></div></dialog>
+  <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
   <script src="app.js"></script>
   <script src="os.js"></script>
 </body>
