@@ -21,11 +21,12 @@
       <div class="eyebrow">YOUR CODE. YOUR WORKSPACE.</div>
       <h1>A desktop built<br><span>around repositories.</span></h1>
       <p>Explore public GitHub projects, inspect files and read source code in one focused workspace.</p>
-      <div class="actions"><button id="browse-btn" class="primary">Browse GitHub <span>↗</span></button><button id="connect-btn" class="secondary">Connect account</button></div>
+      <div class="actions"><button id="browse-btn" class="primary">Browse GitHub <span>↗</span></button><button id="connect-btn" class="secondary">Connect GitHub</button></div>
       <div class="session-note"><span class="status-dot"></span> Guest mode is active · Public repositories are available</div>
     </section>
     <section class="workspace">
       <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Repository explorer</h2></div><span class="pill">PUBLIC ACCESS</span></div>
+      <div class="repo-toolbar"><button id="my-repos-btn" class="secondary">My repositories</button><span id="account-status" class="muted">Not connected</span></div>
       <div class="searchbar"><span>⌕</span><input id="repo-search" placeholder="Search GitHub repositories…" autocomplete="off"><button id="search-btn">Search</button></div>
       <div id="repo-results" class="repo-grid"><div class="empty-state"><div class="empty-icon">⌘</div><strong>Your workspace is ready</strong><p>Search for a repository or browse the featured projects.</p></div></div>
     </section>
@@ -40,7 +41,7 @@
     <header class="window-bar"><button id="home-btn" class="icon-button" aria-label="Back to desktop">←</button><div class="window-title">File Explorer <span id="explorer-repo"></span></div><button id="close-explorer" class="icon-button" aria-label="Close">×</button></header>
     <div class="explorer-body"><aside id="file-tree" class="file-tree"><p class="muted">Select a repository to view its files.</p></aside><article id="file-view" class="file-view"><div class="empty-state"><div class="empty-icon">▤</div><strong>Choose a file</strong><p>Repository contents will appear here.</p></div></article></div>
   </section>
-  <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p>Account authorization is being prepared. Guest mode can already browse public repositories. Signing in will require an official GitHub authorization setup.</p><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><a class="primary link-button" href="https://github.com/login" target="_blank" rel="noreferrer">Open GitHub ↗</a></div></dialog>
+  <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p class="auth-explain">Use your GitHub OAuth App Client ID. RepositoryOS uses GitHub's device authorization flow; your client secret is never requested.</p><label class="auth-label" for="oauth-client-id">OAuth App Client ID</label><input id="oauth-client-id" class="auth-input" placeholder="Enter your GitHub Client ID" autocomplete="off"><div class="auth-help">Create an OAuth App in GitHub Developer settings, enable Device Flow, then enter its Client ID here.</div><div id="device-auth" class="device-auth hidden"><p>Enter this code at GitHub:</p><strong id="device-code" class="device-code"></strong><a id="device-open" href="https://github.com/login/device" target="_blank" rel="noreferrer" class="primary link-button">Open GitHub device page ↗</a><p id="device-status" class="muted">Waiting for authorization…</p></div><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><button id="start-auth" class="primary">Connect</button></div></dialog>
   <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><div class="setting-group"><b>Desktop appearance</b><div class="setting-buttons"><button data-theme="midnight">Midnight</button><button data-theme="ocean">Ocean</button><button data-theme="forest">Forest</button></div></div><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
   <script src="app.js"></script>
   <script src="os.js"></script>
