@@ -24,7 +24,10 @@
       <div class="searchbar"><span>⌕</span><input id="repo-search" placeholder="Search GitHub repositories…" autocomplete="off"><button id="search-btn">Search</button></div>
       <div id="repo-results" class="repo-grid"><div class="empty-state"><div class="empty-icon">⌘</div><strong>Your workspace is ready</strong><p>Search for a repository or browse the featured projects.</p></div></div>
     </section>
-    <footer><span>RepositoryOS <span class="muted">· Preview build</span></span><span>Built for the open-source universe</span></footer>
+    <footer><span>RepositoryOS <span class="muted">· Desktop session</span></span><span>Built for the open-source universe</span></footer>
+  <nav id="taskbar" class="taskbar"><button id="start-button" class="start-button" aria-label="Open Start menu">R</button><span class="taskbar-label">RepositoryOS</span><div class="taskbar-spacer"></div><button id="task-explorer" class="task-app">▤ Explorer</button><span class="taskbar-clock" id="task-clock"></span></nav>
+  <section id="start-menu" class="start-menu hidden"><div class="start-head"><span class="start-logo">R</span><div><strong>RepositoryOS</strong><small>Workspace</small></div></div><div class="start-search">Quick launch</div><button data-launch="explorer">▤ <span>File Explorer</span></button><button data-launch="github">⌘ <span>Browse GitHub</span></button><button data-launch="settings">⚙ <span>System settings</span></button><div class="start-foot">Guest session · Public access</div></section>
+  <section id="settings-window" class="os-window hidden"><header class="os-window-head"><span>⚙ System settings</span><button class="window-close" data-close="settings-window">×</button></header><div class="os-window-content"><h2>RepositoryOS settings</h2><p><b>Session:</b> Guest</p><p><b>Repository access:</b> Public repositories</p><p><b>Account connection:</b> Not configured</p><p class="muted">Private repository access will require secure GitHub authorization.</p></div></section>
   </main>
   <section id="explorer" class="explorer hidden">
     <header class="window-bar"><button id="home-btn" class="icon-button" aria-label="Back to desktop">←</button><div class="window-title">File Explorer <span id="explorer-repo"></span></div><button id="close-explorer" class="icon-button" aria-label="Close">×</button></header>
@@ -32,5 +35,6 @@
   </section>
   <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p>Account authorization is being prepared. Guest mode can already browse public repositories. Signing in will require an official GitHub authorization setup.</p><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><a class="primary link-button" href="https://github.com/login" target="_blank" rel="noreferrer">Open GitHub ↗</a></div></dialog>
   <script src="app.js"></script>
+  <script src="os.js"></script>
 </body>
 </html>
