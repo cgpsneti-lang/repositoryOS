@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="RepositoryOS — a desktop workspace for exploring GitHub repositories.">
+  <title>RepositoryOS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen"><div class="boot-mark">R<span>OS</span></div><div class="boot-track"><i></i></div><p>Starting RepositoryOS…</p></div>
+  <main id="desktop" class="desktop hidden">
+    <header class="topbar"><div class="brand"><span class="brand-mark">R</span><span>RepositoryOS</span></div><div class="top-status"><span class="status-dot"></span><span id="connection-label">Guest session</span><span id="clock"></span></div></header>
+    <section class="welcome">
+      <div class="eyebrow">YOUR CODE. YOUR WORKSPACE.</div>
+      <h1>A desktop built<br><span>around repositories.</span></h1>
+      <p>Explore public GitHub projects, inspect files and read source code in one focused workspace.</p>
+      <div class="actions"><button id="browse-btn" class="primary">Browse GitHub <span>↗</span></button><button id="connect-btn" class="secondary">Connect account</button></div>
+      <div class="session-note"><span class="status-dot"></span> Guest mode is active · Public repositories are available</div>
+    </section>
+    <section class="workspace">
+      <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Repository explorer</h2></div><span class="pill">PUBLIC ACCESS</span></div>
+      <div class="searchbar"><span>⌕</span><input id="repo-search" placeholder="Search GitHub repositories…" autocomplete="off"><button id="search-btn">Search</button></div>
+      <div id="repo-results" class="repo-grid"><div class="empty-state"><div class="empty-icon">⌘</div><strong>Your workspace is ready</strong><p>Search for a repository or browse the featured projects.</p></div></div>
+    </section>
+    <footer><span>RepositoryOS <span class="muted">· Preview build</span></span><span>Built for the open-source universe</span></footer>
+  </main>
+  <section id="explorer" class="explorer hidden">
+    <header class="window-bar"><button id="home-btn" class="icon-button" aria-label="Back to desktop">←</button><div class="window-title">File Explorer <span id="explorer-repo"></span></div><button id="close-explorer" class="icon-button" aria-label="Close">×</button></header>
+    <div class="explorer-body"><aside id="file-tree" class="file-tree"><p class="muted">Select a repository to view its files.</p></aside><article id="file-view" class="file-view"><div class="empty-state"><div class="empty-icon">▤</div><strong>Choose a file</strong><p>Repository contents will appear here.</p></div></article></div>
+  </section>
+  <dialog id="connect-dialog"><div class="dialog-mark">R</div><h2>Connect GitHub</h2><p>Account authorization is being prepared. Guest mode can already browse public repositories. Signing in will require an official GitHub authorization setup.</p><div class="dialog-actions"><button id="dialog-close" class="secondary">Close</button><a class="primary link-button" href="https://github.com/login" target="_blank" rel="noreferrer">Open GitHub ↗</a></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
